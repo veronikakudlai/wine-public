@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Privacy Policy · Wine Compass</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { background: #fff; color: #222; }
+    body { margin: 0; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+    a { color: #222; text-underline-offset: .22em; overflow-wrap: anywhere; }
+    a:hover { color: #555; }
+    a:focus-visible { outline: 2px solid #222; outline-offset: 5px; }
+    .mast { max-width: 1120px; margin: auto; padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #dedede; }
+    .brand { font-size: 12px; letter-spacing: .14em; font-weight: 650; text-decoration: none; white-space: nowrap; }
+    .langs { display: flex; gap: 16px; font-size: 13px; }
+    .langs a { display: inline-flex; min-height: 44px; min-width: 32px; align-items: center; justify-content: center; text-decoration: none; color: #666; }
+    .langs a[aria-current="true"] { color: #222; font-weight: 650; text-decoration: underline; }
+    main { max-width: 760px; margin: auto; padding: 56px 28px 72px; }
+    h1 { font-size: clamp(29px, 5vw, 42px); line-height: 1.18; letter-spacing: -.035em; font-weight: 620; margin: 0 0 14px; overflow-wrap: anywhere; }
+    h2, h3 { font-size: 19px; line-height: 1.4; font-weight: 620; border-top: 1px solid #dedede; padding-top: 22px; margin: 28px 0 10px; }
+    p { margin: 0 0 14px; }
+    .policy-language > p:first-of-type { color: #666; font-size: 13px; margin-bottom: 28px; }
+    .policy-language > p:first-of-type strong { font-weight: 400; }
+    .policy-language + .policy-language { border-top: 1px solid #dedede; margin-top: 48px; padding-top: 48px; }
+    footer { font-size: 12px; color: #666; border-top: 1px solid #dedede; margin-top: 36px; padding-top: 18px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .mast { padding: 12px 24px; }
+      main { padding: 36px 24px 56px; }
+    }
+    @media print {
+      .mast { padding: 0 0 12px; }
+      .langs { display: none; }
+      main { padding: 24px 0 0; max-width: none; }
+      h2, h3 { break-after: avoid; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="{{ '/' | relative_url }}">WINE COMPASS</a>
+    <nav class="langs" aria-label="Language / Язык">
+      <a href="#en" lang="en" hreflang="en" aria-label="English" data-language="en">EN</a>
+      <a href="#ru" lang="ru" hreflang="ru" aria-label="Русский" data-language="ru">RU</a>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+    <footer>Wine Compass · 2026</footer>
+  </main>
+  <script>
+    (function () {
+      const en = document.getElementById('en');
+      const ru = document.getElementById('ru');
+      if (!en || !ru || !en.querySelector('h1') || !ru.querySelector('h1')) return;
+      const links = document.querySelectorAll('[data-language]');
+      function showLanguage() {
+        let hash = location.hash;
+        try { hash = decodeURIComponent(hash); } catch (_) {}
+        const target = hash.slice(1);
+        const targetNode = document.getElementById(target);
+        const lang = target === 'ru' || target === 'русская-версия' || (targetNode && ru.contains(targetNode))
+          ? 'ru' : target === 'en' || (targetNode && en.contains(targetNode))
+          ? 'en' : (/^ru(?:-|$)/i.test(navigator.language || '') ? 'ru' : 'en');
+        en.hidden = lang !== 'en';
+        ru.hidden = lang !== 'ru';
+        document.documentElement.lang = lang;
+        document.title = lang === 'ru' ? 'Политика конфиденциальности · Wine Compass' : 'Privacy Policy · Wine Compass';
+        links.forEach(function (link) {
+          if (link.dataset.language === lang) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+        if (target === 'en' || target === 'ru' || target === 'русская-версия') window.scrollTo(0, 0);
+        else if (targetNode) targetNode.scrollIntoView();
+      }
+      window.addEventListener('hashchange', showLanguage);
+      showLanguage();
+    })();
+  </script>
+</body>
+</html>
