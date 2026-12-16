@@ -1,3 +1,9 @@
+---
+layout: default
+title: Privacy Policy / Политика конфиденциальности
+permalink: /privacy/
+---
+
 # Wine Compass — Privacy Policy
 
 **Effective date: December 10, 2026**
