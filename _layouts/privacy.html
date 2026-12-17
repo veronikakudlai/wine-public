@@ -64,7 +64,7 @@
         const targetNode = document.getElementById(target);
         const lang = target === 'ru' || target === 'русская-версия' || (targetNode && ru.contains(targetNode))
           ? 'ru' : target === 'en' || (targetNode && en.contains(targetNode))
-          ? 'en' : (/^ru(?:-|$)/i.test(navigator.language || '') ? 'ru' : 'en');
+          ? 'en' : 'en';
         en.hidden = lang !== 'en';
         ru.hidden = lang !== 'ru';
         document.documentElement.lang = lang;
